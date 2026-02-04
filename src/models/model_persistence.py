@@ -11,7 +11,7 @@ Provides standardized save/load functionality for all model types:
 
 import numpy as np
 import pandas as pd
-from typing import Dict, List, Optional, Any, Union
+from typing import Dict, List, Optional, Any, Union, Tuple
 from pathlib import Path
 from datetime import datetime
 import json

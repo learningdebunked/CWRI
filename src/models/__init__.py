@@ -13,6 +13,7 @@ from .deep_learning import DeepLearningClassifier, EnsembleDeepLearning
 from .shap_explainer import SHAPExplainer, explain_model
 from .model_persistence import ModelPersistence, ModelMetadata, ModelRegistry, save_model, load_model
 from .hyperparameter_tuning import HyperparameterTuner, OptunaOptimizer, HyperparameterSpace, tune_model
+from .train_with_integrated_data import IntegratedModelTrainer, train_cvd_models_with_integrated_data
 
 __all__ = [
     "BaseModel", 
@@ -45,5 +46,7 @@ __all__ = [
     "HyperparameterTuner",
     "OptunaOptimizer",
     "HyperparameterSpace",
-    "tune_model"
+    "tune_model",
+    "IntegratedModelTrainer",
+    "train_cvd_models_with_integrated_data"
 ]

@@ -323,10 +323,15 @@ class DPGradientBoosting(BaseModel):
         noisy_proba = base_proba + noise
         
         # Clip to valid probability range
-        noisy_proba = np.clip(noisy_proba, 0, 1)
+        noisy_proba = np.clip(noisy_proba, 1e-10, 1)
         
         # Renormalize
-        noisy_proba = noisy_proba / noisy_proba.sum(axis=1, keepdims=True)
+        row_sums = noisy_proba.sum(axis=1, keepdims=True)
+        row_sums = np.where(row_sums == 0, 1, row_sums)  # Avoid division by zero
+        noisy_proba = noisy_proba / row_sums
+        
+        # Handle any remaining NaN values
+        noisy_proba = np.nan_to_num(noisy_proba, nan=0.5)
         
         return noisy_proba
     

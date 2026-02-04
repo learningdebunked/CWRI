@@ -190,7 +190,8 @@ class CVDRiskAnalysisPipeline:
         # Behavioral patterns
         pattern_analyzer = BehavioralPatternAnalyzer()
         transaction_patterns = pattern_analyzer.analyze_transaction_patterns(
-            self.data['main']['transactions']
+            self.data['main']['transactions'],
+            date_col='transaction_date'
         )
         
         print(f"  Standard features: {len(feature_names)}")

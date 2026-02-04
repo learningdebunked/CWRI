@@ -484,7 +484,8 @@ class SecureFederatedLearning:
                 
                 # Create local model with global parameters
                 local_model = self._create_local_model()
-                local_model.fit(X_client[:1], y_client[:1])  # Initialize
+                # Initialize with partial_fit to specify classes explicitly
+                local_model.partial_fit(X_client[:1], y_client[:1], classes=[0, 1])
                 local_model.coef_ = global_coef.copy()
                 local_model.intercept_ = global_intercept.copy()
                 

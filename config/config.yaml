@@ -1,0 +1,120 @@
+# Configuration for CVD Risk Prediction Project
+
+project:
+  name: "CVD Risk Prediction"
+  version: "1.0.0"
+  random_seed: 42
+
+data:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  synthetic_dir: "data/synthetic"
+  
+  datasets:
+    framingham:
+      url: "https://www.kaggle.com/datasets/aasheesh200/framingham-heart-study-dataset"
+      filename: "framingham.csv"
+    
+    uci_heart:
+      url: "https://archive.ics.uci.edu/ml/machine-learning-databases/heart-disease/"
+      filename: "heart.csv"
+    
+    nhanes:
+      url: "https://wwwn.cdc.gov/nchs/nhanes/"
+      years: [2017, 2018, 2019, 2020]
+
+features:
+  transaction:
+    categories:
+      - grocery
+      - fast_food
+      - alcohol
+      - tobacco
+      - pharmacy
+      - fitness
+    aggregation_windows: [7, 30, 90]  # days
+  
+  wearable:
+    metrics:
+      - steps
+      - heart_rate
+      - sleep_duration
+      - sleep_quality
+      - active_minutes
+      - resting_heart_rate
+    aggregation_windows: [7, 30, 90]  # days
+
+model:
+  type: "xgboost"  # xgboost, lightgbm, catboost, neural_network
+  
+  xgboost:
+    n_estimators: 500
+    max_depth: 6
+    learning_rate: 0.01
+    subsample: 0.8
+    colsample_bytree: 0.8
+    early_stopping_rounds: 50
+  
+  lightgbm:
+    n_estimators: 500
+    max_depth: 6
+    learning_rate: 0.01
+    num_leaves: 31
+    feature_fraction: 0.8
+  
+  neural_network:
+    hidden_layers: [256, 128, 64]
+    dropout: 0.3
+    batch_size: 256
+    epochs: 100
+
+privacy:
+  differential_privacy:
+    enabled: true
+    epsilon: 1.0
+    delta: 1e-5
+    max_grad_norm: 1.0
+  
+  federated_learning:
+    enabled: true
+    num_clients: 10
+    rounds: 50
+    fraction_fit: 0.5
+    local_epochs: 5
+
+counterfactual:
+  interventions:
+    - name: "diet_improvement"
+      target_variable: "diet_quality_score"
+      change_type: "increase"
+      magnitude: 0.2  # 20% improvement
+    
+    - name: "physical_activity_increase"
+      target_variable: "physical_activity_minutes"
+      change_type: "increase"
+      magnitude: 30  # 30 minutes more per day
+    
+    - name: "sleep_optimization"
+      target_variable: "sleep_duration"
+      change_type: "set"
+      target_value: 7.5  # hours
+    
+    - name: "alcohol_reduction"
+      target_variable: "alcohol_spending"
+      change_type: "decrease"
+      magnitude: 0.5  # 50% reduction
+
+evaluation:
+  test_size: 0.2
+  cv_folds: 5
+  metrics:
+    - auc_roc
+    - auc_pr
+    - brier_score
+    - calibration_error
+    - net_benefit
+
+output:
+  results_dir: "results"
+  models_dir: "models"
+  figures_dir: "figures"

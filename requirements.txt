@@ -1,0 +1,56 @@
+# Core Data Science
+numpy>=1.24.0
+pandas>=2.0.0
+scipy>=1.10.0
+
+# Machine Learning
+scikit-learn>=1.3.0
+xgboost>=2.0.0
+lightgbm>=4.0.0
+catboost>=1.2.0
+
+# Deep Learning & Privacy
+torch>=2.0.0
+opacus>=1.4.0  # Differential Privacy for PyTorch
+flwr>=1.5.0    # Flower for Federated Learning
+
+# Survival Analysis
+lifelines>=0.27.0  # Cox PH, Kaplan-Meier, survival analysis
+
+# Causal Inference
+dowhy>=0.10.0
+econml>=0.14.0
+causalml>=0.14.0
+
+# Visualization
+matplotlib>=3.7.0
+seaborn>=0.12.0
+plotly>=5.15.0
+shap>=0.42.0
+
+# Data Loading & Processing
+requests>=2.31.0
+kaggle>=1.5.0
+pyarrow>=12.0.0
+
+# Jupyter & Development
+jupyter>=1.0.0
+ipykernel>=6.25.0
+tqdm>=4.65.0
+
+# Configuration & Utilities
+pyyaml>=6.0.0
+python-dotenv>=1.0.0
+hydra-core>=1.3.0
+
+# Testing
+pytest>=7.4.0
+pytest-cov>=4.1.0
+pytest-xdist>=3.3.0  # Parallel test execution
+
+# API & Serving (optional)
+fastapi>=0.100.0
+uvicorn>=0.23.0
+
+# Uncertainty Quantification
+mapie>=0.6.0  # Conformal prediction

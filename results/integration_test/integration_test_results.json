@@ -1,0 +1,67 @@
+{
+  "config": {
+    "n_users": 150,
+    "test_size": 0.2,
+    "random_seed": 42
+  },
+  "timings": {
+    "1. Data Generation": 0.47468996047973633,
+    "2. Feature Engineering": 1.2040886878967285,
+    "3. Prepare Modeling Data": 0.0046308040618896484,
+    "4a. Train XGBoost": 3.046359062194824,
+    "4b. Train DP Model": 0.535984992980957,
+    "4c. Train Federated": 1.0707659721374512,
+    "4d. Train Deep Learning": 0.20342397689819336,
+    "5. Cross-Validation": 0.30956006050109863,
+    "6. Causal Analysis": 96.87476706504822,
+    "7. Counterfactual Simulation": 0.00012493133544921875,
+    "8. Survival Analysis": 0.03181886672973633,
+    "9. Clinical Comparison": 0.0006010532379150391,
+    "10. Uncertainty Quantification": 0.4904007911682129,
+    "11. Interpretability": 2.3126602172851562e-05,
+    "12. External Validation": 0.0001609325408935547
+  },
+  "errors": [
+    "4d. Train Deep Learning: mat1 and mat2 shapes cannot be multiplied (102x128 and 140x256)",
+    "7. Counterfactual Simulation: 'CounterfactualSimulator' object has no attribute 'simulate'",
+    "9. Clinical Comparison: 'FraminghamRiskScore' object has no attribute 'calculate_risk_batch'",
+    "10. Uncertainty Quantification: 'ConformalPredictor' object has no attribute 'predict_interval'",
+    "11. Interpretability: 'ModelInterpreter' object has no attribute 'calculate_shap_values'",
+    "12. External Validation: operands could not be broadcast together with shapes (30,140) (45,140) "
+  ],
+  "data_summary": {
+    "n_training": 120,
+    "n_test": 30,
+    "n_features": 140
+  },
+  "model_performance": {
+    "xgboost": {
+      "auc_roc": 0.6111111111111112,
+      "brier_score": 0.257288586887711,
+      "accuracy": 0.6666666666666666
+    },
+    "dp": {
+      "auc_roc": 0.5023148148148149,
+      "brier_score": 0.370845260764436,
+      "accuracy": 0.4666666666666667
+    },
+    "fl": {
+      "auc_roc": 0.5,
+      "brier_score": 0.6,
+      "accuracy": 0.4
+    },
+    "dl": {
+      "auc_roc": 0.44907407407407407,
+      "brier_score": 0.24495121376157944,
+      "accuracy": 0.6
+    }
+  },
+  "causal_analysis": {
+    "ate_diet": 0.0,
+    "ate_activity": 0.0
+  },
+  "clinical_comparison": {},
+  "survival_analysis": {
+    "concordance_index": 0.5591397849462365
+  }
+}

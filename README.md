@@ -95,12 +95,27 @@ This project implements a comprehensive framework for cardiovascular risk assess
 
 ## Datasets Used
 
-Since UK Biobank requires special access, we use publicly available datasets and synthetic data:
+The framework supports multiple public datasets and synthetic data generation:
 
-1. **UCI Heart Disease Dataset** - Classic CVD prediction dataset
-2. **Framingham Heart Study** - CVD risk factors and outcomes (synthetic proxy)
-3. **NHANES-like synthetic data** - National Health and Nutrition patterns
-4. **Synthetic behavioral data** - Transaction and wearable patterns correlated with CVD risk
+### Grocery/Food Purchase Data
+| Dataset | Description | Access |
+|---------|-------------|--------|
+| **Instacart** | 3M+ grocery orders, product categories, shopping patterns | [Kaggle](https://www.kaggle.com/datasets/yasserh/instacart-online-grocery-basket-analysis-dataset) |
+| **Dunnhumby** | 2+ years transactions, 2,500 households, demographics | [Kaggle](https://www.kaggle.com/datasets/frtgnn/dunnhumby-the-complete-journey) |
+
+### Wearable/Fitness Data
+| Dataset | Description | Access |
+|---------|-------------|--------|
+| **PMData (Simula)** | 5 months Fitbit data, steps, HR, sleep | [Simula](https://datasets.simula.no/pmdata/) |
+| **CAPTURE-24** | Accelerometer with activity labels | [Oxford](https://ora.ox.ac.uk/) |
+| **Fitbit Tracker** | Steps, calories, heart rate | [Kaggle](https://www.kaggle.com/datasets/arashnic/fitbit) |
+
+### Clinical/Traditional CVD Data
+| Dataset | Description | Access |
+|---------|-------------|--------|
+| **UCI Heart Disease** | Classic CVD prediction dataset | [UCI ML](https://archive.ics.uci.edu/ml/datasets/heart+disease) |
+| **Framingham** | CVD risk factors and outcomes | [Kaggle](https://www.kaggle.com/datasets/aasheesh200/framingham-heart-study-dataset) |
+| **UK Biobank (synthetic)** | Synthetic data mimicking UK Biobank structure | Generated |
 
 ## Project Structure
 
@@ -122,7 +137,11 @@ CWRI/
 │   │   ├── data_loader.py          # Dataset loading utilities
 │   │   ├── preprocessor.py         # Data preprocessing
 │   │   ├── synthetic_generator.py  # Synthetic data generation
-│   │   └── ukbiobank_loader.py     # UK Biobank-style data loader
+│   │   ├── ukbiobank_loader.py     # UK Biobank-style data loader
+│   │   ├── instacart_loader.py     # Instacart grocery data loader
+│   │   ├── dunnhumby_loader.py     # Dunnhumby transaction data loader
+│   │   ├── wearable_loader.py      # Fitbit/PMData wearable loader
+│   │   └── integrated_loader.py    # Unified multi-source data loader
 │   ├── features/
 │   │   ├── transaction_features.py  # Retail transaction features
 │   │   ├── wearable_features.py     # Wearable device features
@@ -142,7 +161,8 @@ CWRI/
 │   │   ├── shap_explainer.py       # SHAP integration module
 │   │   ├── model_persistence.py    # Save/load with versioning
 │   │   ├── hyperparameter_tuning.py # Optuna optimization
-│   │   └── model_correctness.py    # Reference implementation verification
+│   │   ├── model_correctness.py    # Reference implementation verification
+│   │   └── train_with_integrated_data.py # Training with all data sources
 │   ├── counterfactual/
 │   │   ├── structural_causal_model.py  # Formal SCM with DAG
 │   │   ├── causal_model.py         # ATE/CATE estimation
@@ -226,7 +246,91 @@ jupyter notebook notebooks/
 pytest tests/ -v
 ```
 
+### Quick Start with Integrated Data
+
+```python
+from src.data import create_integrated_cvd_dataset
+from src.models import GradientBoostingModel
+
+# Load data from all sources (grocery + wearable + clinical)
+result = create_integrated_cvd_dataset(
+    n_samples=5000,
+    grocery_source='instacart',  # or 'dunnhumby'
+    wearable_source='fitbit',
+    include_clinical=True
+)
+
+# Train model on integrated features
+model = GradientBoostingModel()
+model.fit(result['X'], result['y'])
+print(f"Features: {len(result['feature_names'])}")
+print(f"CVD event rate: {result['y'].mean():.2%}")
+```
+
 ## Usage Examples
+
+### Loading Integrated Data from Multiple Sources
+
+```python
+from src.data import (
+    InstacartLoader,      # Grocery shopping patterns
+    DunnhumbyLoader,      # Grocery + demographics
+    WearableLoader,       # Fitbit/accelerometer data
+    IntegratedCVDDataLoader  # Unified loader
+)
+
+# Option 1: Load individual data sources
+instacart = InstacartLoader()
+instacart.load(use_synthetic=True)
+grocery_features = instacart.extract_user_features()
+
+wearable = WearableLoader()
+wearable.load(use_synthetic=True, n_users=1000, n_days=90)
+wearable_features = wearable.extract_user_features()
+
+# Option 2: Use integrated loader (recommended)
+loader = IntegratedCVDDataLoader(
+    grocery_source='instacart',  # 'instacart', 'dunnhumby', or 'both'
+    wearable_source='fitbit',
+    include_clinical=True
+)
+data = loader.load_all(n_samples=5000)
+
+print(f"Features by source:")
+for source, features in loader.get_feature_groups().items():
+    print(f"  {source}: {len(features)} features")
+```
+
+### Training Models with Integrated Data
+
+```python
+from src.models import IntegratedModelTrainer
+
+# Initialize trainer
+trainer = IntegratedModelTrainer(random_seed=42)
+
+# Load integrated data
+trainer.load_data(
+    n_samples=5000,
+    grocery_source='instacart',
+    wearable_source='fitbit',
+    include_clinical=True
+)
+
+# Train all model types
+trainer.train_gradient_boosting()  # XGBoost
+trainer.train_deep_learning(epochs=50)  # Neural network
+trainer.train_differential_privacy(epsilon=2.0)  # Privacy-preserving
+trainer.train_federated(n_clients=5)  # Federated learning
+trainer.train_uncertainty()  # Bayesian + conformal
+
+# Analyze feature importance by data source
+importance_by_source = trainer.analyze_feature_importance_by_source()
+print(importance_by_source)
+
+# Get summary
+print(trainer.get_summary())
+```
 
 ### Model Training with Hyperparameter Tuning
 ```python
@@ -404,6 +508,14 @@ This codebase implements the methodology described in the paper:
 | **Transaction** | healthy food ratio, diet diversity, spending | Retail data |
 | **Wearable** | steps, MVPA, sleep, sedentary time | Accelerometer |
 
+### Integrated Data Features (40 total)
+
+| Source | Features | Description |
+|--------|----------|-------------|
+| **Grocery (8)** | `healthy_ratio`, `unhealthy_ratio`, `diet_quality_score`, `reorder_rate`, `dept_diversity`, `aisle_diversity`, `items_per_order`, `avg_days_between_orders` | Food purchase patterns |
+| **Wearable (15)** | `avg_steps`, `avg_mvpa`, `avg_sedentary`, `weekly_mvpa`, `step_consistency`, `avg_sleep`, `avg_sleep_efficiency`, `sleep_consistency`, `avg_deep_sleep_pct`, `avg_resting_hr`, `avg_hrv`, `activity_score`, `sleep_score`, `heart_score`, `wearable_health_score` | Physical activity & sleep |
+| **Clinical (15)** | `age_recruitment`, `sex`, `bmi`, `systolic_bp`, `diastolic_bp`, `total_cholesterol`, `hdl_cholesterol`, `ldl_cholesterol`, `triglycerides`, `glucose`, `hba1c`, `crp`, `waist_hip_ratio`, `smoking_current`, `alcohol_daily` | Traditional risk factors |
+
 ### Sensitivity Analysis Types
 
 | Analysis | Description | Robustness Indicator |
@@ -416,6 +528,19 @@ This codebase implements the methodology described in the paper:
 | **Learning Curve** | Vary sample size | Minimum viable sample size |
 
 ## API Reference
+
+### Data Module
+```python
+from src.data import (
+    DataLoader,                 # UCI, Framingham, NHANES
+    InstacartLoader,            # Instacart grocery data
+    DunnhumbyLoader,            # Dunnhumby transactions + demographics
+    WearableLoader,             # Fitbit/PMData wearable metrics
+    UKBiobankLoader,            # UK Biobank-style synthetic data
+    IntegratedCVDDataLoader,    # Unified multi-source loader
+    create_integrated_cvd_dataset,  # Convenience function
+)
+```
 
 ### Models Module
 ```python
@@ -430,6 +555,7 @@ from src.models import (
     ModelPersistence,           # Save/load utilities
     BayesianRiskPredictor,      # Uncertainty quantification
     ConformalPredictor,         # Coverage guarantees
+    IntegratedModelTrainer,     # Train with all data sources
 )
 ```
 
@@ -503,6 +629,9 @@ If you use this code, please cite:
 ## Acknowledgments
 
 - UK Biobank for inspiring the data structure
+- Instacart for the Market Basket Analysis dataset
+- Dunnhumby for "The Complete Journey" dataset
+- Simula Research Laboratory for PMData
 - SHAP library for model interpretability
 - Optuna for hyperparameter optimization
 - Opacus for differential privacy implementation

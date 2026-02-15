@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CVD Risk Prediction Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="grain"></div>
+    <header class="hero">
+      <div class="hero-left">
+        <p class="eyebrow">Cardiovascular Risk Intelligence</p>
+        <h1>CVD Risk Prediction Results</h1>
+        <p class="subtitle">
+          Retail transaction patterns + wearable metrics + privacy-preserving ML.
+        </p>
+        <div class="meta">
+          <span class="meta-label">Last run</span>
+          <span id="timestamp" class="meta-value">Loading...</span>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="badge">
+          <div class="badge-title">Data Coverage</div>
+          <div class="badge-value" id="sample-count">--</div>
+          <div class="badge-sub">participants</div>
+        </div>
+        <div class="badge">
+          <div class="badge-title">Feature Count</div>
+          <div class="badge-value" id="feature-count">--</div>
+          <div class="badge-sub">engineered signals</div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="grid split">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>What This System Does</h2>
+            <p>How the pipeline turns behavioral data into clinical insight.</p>
+          </div>
+          <div class="about">
+            <div>
+              <strong>Objective:</strong> predict cardiovascular disease (CVD) risk using a blend of
+              retail transaction patterns, wearable health metrics, and clinical baselines.
+            </div>
+            <div>
+              <strong>Privacy by design:</strong> supports differential privacy and federated learning
+              to protect individual-level data while still enabling model training.
+            </div>
+            <div>
+              <strong>Clinical lens:</strong> compares against conventional risk scores and evaluates
+              calibration, decision curves, and subgroup stability.
+            </div>
+            <div>
+              <strong>Behavioral simulation:</strong> counterfactual interventions estimate risk
+              reduction from actions like sleep or stress improvement.
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Architecture</h2>
+            <p>End-to-end view of the data → model → insight flow.</p>
+          </div>
+          <div class="diagram">
+            <img src="./architecture.svg" alt="CVD risk prediction system architecture" />
+          </div>
+        </div>
+      </section>
+
+      <section class="panel callout">
+        <div class="panel-header">
+          <h2>Load Your Outputs</h2>
+          <p>Upload exported result files or load the latest from `/results`.</p>
+        </div>
+        <div class="upload-grid">
+          <label class="upload-card">
+            <span>analysis_summary.json</span>
+            <input type="file" id="summary-upload" accept=".json,application/json" />
+          </label>
+          <label class="upload-card">
+            <span>feature_importance.csv</span>
+            <input type="file" id="feature-upload" accept=".csv,text/csv" />
+          </label>
+          <label class="upload-card">
+            <span>intervention_effects.csv</span>
+            <input type="file" id="intervention-upload" accept=".csv,text/csv" />
+          </label>
+        </div>
+        <div class="upload-actions">
+          <button class="btn" id="load-results">Load from /results</button>
+          <button class="btn secondary" id="clear-uploads">Clear uploads</button>
+          <button class="btn secondary" id="run-analysis">Run analysis (server)</button>
+          <span class="load-status" id="load-status">Waiting for input.</span>
+          <span class="api-status" id="api-status">API: unknown</span>
+        </div>
+      </section>
+
+      <section class="grid metrics">
+        <div class="card" style="--delay: 0ms">
+          <div class="card-title">CVD Prevalence</div>
+          <div class="card-value" id="cvd-prevalence">--</div>
+          <div class="card-note">Positive class rate</div>
+        </div>
+        <div class="card" style="--delay: 80ms">
+          <div class="card-title">XGBoost AUC</div>
+          <div class="card-value" id="xgb-auc">--</div>
+          <div class="card-note">Primary model performance</div>
+        </div>
+        <div class="card" style="--delay: 160ms">
+          <div class="card-title">DP AUC</div>
+          <div class="card-value" id="dp-auc">--</div>
+          <div class="card-note">Differential privacy model</div>
+        </div>
+        <div class="card" style="--delay: 240ms">
+          <div class="card-title">Federated AUC</div>
+          <div class="card-value" id="fl-auc">--</div>
+          <div class="card-note">Federated learning baseline</div>
+        </div>
+        <div class="card" style="--delay: 320ms">
+          <div class="card-title">CV AUC Mean</div>
+          <div class="card-value" id="cv-auc">--</div>
+          <div class="card-note">5-fold validation mean</div>
+        </div>
+      </section>
+
+      <section class="grid split">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Model Comparison</h2>
+            <p>AUC-ROC across major training strategies.</p>
+          </div>
+          <div id="auc-bars" class="bars"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Hypothesis Outcomes</h2>
+            <p>Support for core research hypotheses.</p>
+          </div>
+          <div id="hypotheses" class="hypotheses"></div>
+        </div>
+      </section>
+
+      <section class="grid split">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Top Feature Signals</h2>
+            <p>Most influential variables by importance weight.</p>
+          </div>
+          <div id="feature-importance" class="bars"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Intervention Impact</h2>
+            <p>Absolute risk reduction from behavioral changes.</p>
+          </div>
+          <div id="interventions" class="table"></div>
+        </div>
+      </section>
+
+      <section class="panel callout">
+        <div class="panel-header">
+          <h2>Data Files</h2>
+          <p>Exports from the latest run.</p>
+        </div>
+        <div class="file-grid">
+          <div class="file-card">
+            <div class="file-name">analysis_summary.json</div>
+            <div class="file-path">/results/analysis_summary.json</div>
+          </div>
+          <div class="file-card">
+            <div class="file-name">feature_importance.csv</div>
+            <div class="file-path">/results/feature_importance.csv</div>
+          </div>
+          <div class="file-card">
+            <div class="file-name">intervention_effects.csv</div>
+            <div class="file-path">/results/intervention_effects.csv</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>Dashboard generated from latest pipeline outputs.</div>
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

@@ -11,13 +11,14 @@ import logging
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-# Check for SHAP
-try:
-    import shap
-    SHAP_AVAILABLE = True
-except ImportError:
-    SHAP_AVAILABLE = False
-    logger.warning("SHAP not installed. Install with: pip install shap")
+def _get_shap():
+    """Lazy-load SHAP to avoid import-time failures from optional deps."""
+    try:
+        import shap
+        return shap
+    except Exception as e:
+        logger.warning("SHAP unavailable (%s). Install with: pip install shap", e)
+        return None
 
 
 class ModelInterpreter:
@@ -38,6 +39,7 @@ class ModelInterpreter:
         self.feature_names = feature_names
         self.shap_values = None
         self.explainer = None
+        self._shap = None
     
     def compute_shap_values(
         self,
@@ -54,7 +56,9 @@ class ModelInterpreter:
         Returns:
             SHAP values array
         """
-        if not SHAP_AVAILABLE:
+        if self._shap is None:
+            self._shap = _get_shap()
+        if self._shap is None:
             logger.warning("SHAP not available. Using permutation importance.")
             return self._permutation_importance(X)
         
@@ -73,7 +77,7 @@ class ModelInterpreter:
         if hasattr(self.model, 'predict_proba'):
             # Tree-based or sklearn model
             try:
-                self.explainer = shap.TreeExplainer(self.model)
+                self.explainer = self._shap.TreeExplainer(self.model)
                 self.shap_values = self.explainer.shap_values(X)
                 
                 # For binary classification, take positive class
@@ -81,14 +85,14 @@ class ModelInterpreter:
                     self.shap_values = self.shap_values[1]
             except:
                 # Fallback to KernelExplainer
-                self.explainer = shap.KernelExplainer(
+                self.explainer = self._shap.KernelExplainer(
                     lambda x: self.model.predict_proba(x)[:, 1],
                     background
                 )
                 self.shap_values = self.explainer.shap_values(X)
         else:
             # Generic model
-            self.explainer = shap.KernelExplainer(
+            self.explainer = self._shap.KernelExplainer(
                 self.model.predict,
                 background
             )
@@ -186,7 +190,9 @@ class ModelInterpreter:
         Returns:
             DataFrame with interaction effects
         """
-        if not SHAP_AVAILABLE:
+        if self._shap is None:
+            self._shap = _get_shap()
+        if self._shap is None:
             logger.warning("SHAP not available for interaction effects")
             return pd.DataFrame()
         

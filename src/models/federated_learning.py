@@ -322,8 +322,8 @@ class FederatedLearning:
     
     def predict_proba(self, X: np.ndarray) -> np.ndarray:
         """Predict class probabilities."""
-        if not self.is_fitted:
-            raise ValueError("Model must be fitted before prediction")
+        if self.global_model is None:
+            raise ValueError("Global model is not initialized")
         
         try:
             import torch

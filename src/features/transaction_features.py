@@ -98,10 +98,12 @@ class TransactionFeatureExtractor:
         
         # Spending per week
         if 'transaction_date' in trans.columns:
-            date_range = (trans['transaction_date'].max() - trans['transaction_date'].min()).days
-            weeks = max(1, date_range / 7)
-            features['spending_per_week'] = features['total_spending'] / weeks
-            features['transactions_per_week'] = features['transaction_count'] / weeks
+            dates = pd.to_datetime(trans['transaction_date'], errors='coerce')
+            if dates.notna().any():
+                date_range = (dates.max() - dates.min()).days
+                weeks = max(1, date_range / 7)
+                features['spending_per_week'] = features['total_spending'] / weeks
+                features['transactions_per_week'] = features['transaction_count'] / weeks
         
         return features
     

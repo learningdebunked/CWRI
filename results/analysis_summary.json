@@ -1,84 +1,33 @@
 {
-  "timestamp": "2026-02-04T00:54:34.225869",
-  "model_performance": {
-    "xgboost": {
-      "auc_roc": 0.5829732831513392,
-      "auc_pr": 0.4861612339196384,
-      "brier_score": 0.23458430590082788,
-      "accuracy": 0.628,
-      "sensitivity": 0.24611398963730569,
-      "specificity": 0.8680781758957655,
-      "ppv": 0.5397727272727273,
-      "npv": 0.6468446601941747
+  "timestamp": "2026-02-15T10:18:15.840165",
+  "n_samples": 2000,
+  "n_features": 149,
+  "cvd_prevalence": 0.3825,
+  "xgboost_auc": 0.5699769786457093,
+  "dp_model_auc": 0.5032415125294382,
+  "federated_auc": 0.5,
+  "cv_auc_mean": 0.5612659098727211,
+  "hypothesis_results": {
+    "h1_transaction_correlation": {
+      "supported": "True",
+      "transaction_feature_contribution": "0.3832718",
+      "n_transaction_features": 57,
+      "conclusion": "SUPPORTED: Transaction patterns contribute significantly to CVD risk prediction"
     },
-    "dp": {
-      "auc_roc": 0.5284467772695819,
-      "auc_pr": 0.39580168957354894,
-      "brier_score": 0.32987796415953224,
-      "accuracy": 0.541,
-      "sensitivity": 0.41450777202072536,
-      "specificity": 0.6205211726384365,
-      "ppv": 0.4071246819338422,
-      "npv": 0.627677100494234
-    },
-    "federated": {
-      "auc_roc": 0.5,
-      "accuracy": 0.614,
-      "f1_score": 0.0,
-      "privacy_epsilon": 11.712925464970228,
-      "privacy_delta": 1e-05
-    },
-    "mlp": {
-      "auc_roc": 0.5786822163339015,
-      "accuracy": 0.556,
-      "f1_score": 0.44776119402985076,
-      "precision": 0.430622009569378,
-      "recall": 0.46632124352331605,
-      "brier_score": 0.2659904651317416
-    },
-    "tabnet": {
-      "auc_roc": 0,
-      "error": "mat1 and mat2 shapes cannot be multiplied (256x128 and 149x256)"
-    },
-    "transformer": {
-      "auc_roc": 0.5884879580091475,
-      "accuracy": 0.61,
-      "f1_score": 0.34563758389261745,
-      "precision": 0.49047619047619045,
-      "recall": 0.266839378238342,
-      "brier_score": 0.23415916097505135
-    }
-  },
-  "hypothesis_tests": {
-    "H1_behavioral_data": {
-      "hypothesis": "Behavioral data (transactions, wearables) improves CVD prediction",
-      "supported": true,
-      "evidence": "Behavioral features contribute 26.1% of importance",
-      "n_behavioral_features": 8
-    },
-    "H2_privacy_preservation": {
-      "hypothesis": "Privacy-preserving methods maintain prediction performance",
+    "h3_privacy_preservation": {
       "supported": "False",
-      "evidence": "DP drop: 0.0545, FL drop: 0.0830",
-      "standard_auc": 0.5829732831513392,
-      "dp_auc": 0.5284467772695819,
-      "fl_auc": 0.5
+      "performance_drop": 0.06673546611627112,
+      "standard_auc": 0.5699769786457093,
+      "dp_auc": 0.5032415125294382,
+      "epsilon": 2.0,
+      "conclusion": "PARTIALLY SUPPORTED: Some performance trade-off for privacy (drop: 0.067)"
     },
-    "H3_clinical_improvement": {
-      "hypothesis": "ML model outperforms Framingham Risk Score",
-      "supported": "False",
-      "evidence": "NRI: -0.0197, IDI: 0.0397"
-    },
-    "H4_counterfactual_interventions": {
-      "hypothesis": "Counterfactual analysis identifies effective interventions",
+    "h4_counterfactual_interventions": {
       "supported": false,
-      "evidence": "0 interventions with ARR > 1%",
-      "top_intervention": "increase_fruits_vegetables"
-    },
-    "H5_generalizability": {
-      "hypothesis": "Model generalizes to external populations",
-      "supported": "False",
-      "evidence": "Transportability index: 0.6475"
+      "n_effective_interventions": 0,
+      "top_intervention": "reduce_stress",
+      "max_risk_reduction": "0.008707434",
+      "conclusion": "NOT SUPPORTED: Few effective interventions identified"
     }
   }
 }

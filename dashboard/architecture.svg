@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-label="CVD risk prediction system architecture">
+  <defs>
+    <linearGradient id="accent" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#c43b2f" />
+      <stop offset="100%" stop-color="#f2856b" />
+    </linearGradient>
+    <style>
+      .box { fill: #fffaf4; stroke: #e2d7cc; stroke-width: 2; rx: 16; }
+      .title { font: 600 14px 'Space Grotesk', sans-serif; fill: #1f1b17; }
+      .body { font: 12px 'IBM Plex Mono', monospace; fill: #6b5f57; }
+      .arrow { stroke: #c43b2f; stroke-width: 2.5; fill: none; marker-end: url(#arrowhead); }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#c43b2f" />
+    </marker>
+  </defs>
+
+  <rect x="20" y="40" width="220" height="120" class="box" />
+  <text x="40" y="70" class="title">Data Sources</text>
+  <text x="40" y="95" class="body">Transactions</text>
+  <text x="40" y="115" class="body">Wearables</text>
+  <text x="40" y="135" class="body">Clinical + Synthetic</text>
+
+  <rect x="270" y="40" width="220" height="120" class="box" />
+  <text x="290" y="70" class="title">Ingestion &amp; Privacy</text>
+  <text x="290" y="95" class="body">Data loaders</text>
+  <text x="290" y="115" class="body">Federated splits</text>
+  <text x="290" y="135" class="body">Differential privacy</text>
+
+  <rect x="520" y="40" width="220" height="120" class="box" />
+  <text x="540" y="70" class="title">Feature Engine</text>
+  <text x="540" y="95" class="body">Behavioral</text>
+  <text x="540" y="115" class="body">Wearable metrics</text>
+  <text x="540" y="135" class="body">Clinical signals</text>
+
+  <rect x="770" y="40" width="220" height="120" class="box" />
+  <text x="790" y="70" class="title">Model Stack</text>
+  <text x="790" y="95" class="body">XGBoost / Ensembles</text>
+  <text x="790" y="115" class="body">DP + Federated</text>
+  <text x="790" y="135" class="body">Deep tabular</text>
+
+  <rect x="1020" y="40" width="160" height="120" class="box" />
+  <text x="1040" y="70" class="title">Evaluation</text>
+  <text x="1040" y="95" class="body">Calibration</text>
+  <text x="1040" y="115" class="body">CV + SHAP</text>
+  <text x="1040" y="135" class="body">Decision curves</text>
+
+  <rect x="380" y="210" width="220" height="110" class="box" />
+  <text x="400" y="240" class="title">Counterfactual Lab</text>
+  <text x="400" y="265" class="body">SCM + interventions</text>
+  <text x="400" y="285" class="body">Behavior simulations</text>
+
+  <rect x="700" y="210" width="220" height="110" class="box" />
+  <text x="720" y="240" class="title">Outputs</text>
+  <text x="720" y="265" class="body">Metrics &amp; reports</text>
+  <text x="720" y="285" class="body">Models + artifacts</text>
+
+  <path d="M240 100 L270 100" class="arrow" />
+  <path d="M490 100 L520 100" class="arrow" />
+  <path d="M740 100 L770 100" class="arrow" />
+  <path d="M990 100 L1020 100" class="arrow" />
+
+  <path d="M880 160 L880 210" class="arrow" />
+  <path d="M600 265 L700 265" class="arrow" />
+  <path d="M1080 160 L900 210" class="arrow" />
+</svg>

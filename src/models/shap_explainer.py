@@ -19,20 +19,24 @@ import warnings
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-# Check for SHAP availability
-try:
-    import shap
-    SHAP_AVAILABLE = True
-except ImportError:
-    SHAP_AVAILABLE = False
-    logger.warning("SHAP not installed. Install with: pip install shap")
+def _get_shap():
+    """Lazy-load SHAP to avoid import-time failures from optional deps."""
+    try:
+        import shap
+        return shap
+    except Exception as e:
+        logger.warning("SHAP unavailable (%s). Install with: pip install shap", e)
+        return None
 
-# Check for matplotlib
-try:
-    import matplotlib.pyplot as plt
-    MATPLOTLIB_AVAILABLE = True
-except ImportError:
-    MATPLOTLIB_AVAILABLE = False
+
+def _get_matplotlib():
+    """Lazy-load matplotlib only when plotting is requested."""
+    try:
+        import matplotlib.pyplot as plt
+        return plt
+    except Exception as e:
+        logger.warning("matplotlib unavailable (%s). Install with: pip install matplotlib", e)
+        return None
 
 
 class SHAPExplainer:
@@ -62,7 +66,8 @@ class SHAPExplainer:
             feature_names: List of feature names
             background_samples: Number of background samples for KernelExplainer
         """
-        if not SHAP_AVAILABLE:
+        self._shap = _get_shap()
+        if self._shap is None:
             raise ImportError("SHAP is required. Install with: pip install shap")
         
         self.model = model
@@ -74,6 +79,7 @@ class SHAPExplainer:
         self.shap_values = None
         self.expected_value = None
         self.X_explained = None
+        self._plt = None
     
     def _detect_model_type(self, model: Any) -> str:
         """Auto-detect model type for appropriate explainer."""
@@ -120,10 +126,10 @@ class SHAPExplainer:
         
         # Create appropriate explainer
         if self.model_type == 'tree':
-            self.explainer = shap.TreeExplainer(self.model)
+            self.explainer = self._shap.TreeExplainer(self.model)
         
         elif self.model_type == 'linear':
-            self.explainer = shap.LinearExplainer(
+            self.explainer = self._shap.LinearExplainer(
                 self.model, 
                 X_background,
                 feature_perturbation="interventional"
@@ -131,7 +137,7 @@ class SHAPExplainer:
         
         elif self.model_type == 'deep':
             try:
-                self.explainer = shap.DeepExplainer(self.model, X_background)
+                self.explainer = self._shap.DeepExplainer(self.model, X_background)
             except:
                 logger.warning("DeepExplainer failed, falling back to KernelExplainer")
                 self.model_type = 'kernel'
@@ -169,7 +175,7 @@ class SHAPExplainer:
         else:
             predict_fn = self.model.predict
         
-        self.explainer = shap.KernelExplainer(predict_fn, X_background)
+        self.explainer = self._shap.KernelExplainer(predict_fn, X_background)
     
     def _compute_shap_values(self, X: np.ndarray):
         """Compute SHAP values for given data."""
@@ -321,12 +327,17 @@ class SHAPExplainer:
             max_display: Maximum features to display
             save_path: Path to save figure
         """
-        if not MATPLOTLIB_AVAILABLE:
+        if self._plt is None:
+            self._plt = _get_matplotlib()
+        if self._plt is None:
             logger.warning("Matplotlib not available")
             return
         
         if self.shap_values is None:
             raise ValueError("Must call fit() first")
+        
+        plt = self._plt
+        shap = self._shap
         
         plt.figure(figsize=(10, 8))
         
@@ -353,8 +364,13 @@ class SHAPExplainer:
         save_path: str = None
     ):
         """Create SHAP bar plot of feature importance."""
-        if not MATPLOTLIB_AVAILABLE:
+        if self._plt is None:
+            self._plt = _get_matplotlib()
+        if self._plt is None:
             return
+        
+        plt = self._plt
+        shap = self._shap
         
         plt.figure(figsize=(10, 8))
         
@@ -388,8 +404,13 @@ class SHAPExplainer:
             interaction_feature: Feature for coloring ('auto' for automatic)
             save_path: Path to save figure
         """
-        if not MATPLOTLIB_AVAILABLE:
+        if self._plt is None:
+            self._plt = _get_matplotlib()
+        if self._plt is None:
             return
+        
+        plt = self._plt
+        shap = self._shap
         
         plt.figure(figsize=(10, 6))
         
@@ -421,8 +442,13 @@ class SHAPExplainer:
             idx: Sample index
             save_path: Path to save figure
         """
-        if not MATPLOTLIB_AVAILABLE:
+        if self._plt is None:
+            self._plt = _get_matplotlib()
+        if self._plt is None:
             return
+        
+        plt = self._plt
+        shap = self._shap
         
         shap.force_plot(
             self.expected_value,
@@ -452,8 +478,13 @@ class SHAPExplainer:
             max_display: Maximum features to display
             save_path: Path to save figure
         """
-        if not MATPLOTLIB_AVAILABLE:
+        if self._plt is None:
+            self._plt = _get_matplotlib()
+        if self._plt is None:
             return
+        
+        plt = self._plt
+        shap = self._shap
         
         plt.figure(figsize=(10, 8))
         
@@ -479,8 +510,13 @@ class SHAPExplainer:
         save_path: str = None
     ):
         """Create SHAP beeswarm plot."""
-        if not MATPLOTLIB_AVAILABLE:
+        if self._plt is None:
+            self._plt = _get_matplotlib()
+        if self._plt is None:
             return
+        
+        plt = self._plt
+        shap = self._shap
         
         plt.figure(figsize=(10, 8))
         
@@ -526,21 +562,26 @@ class SHAPExplainer:
         top_features = importance_df.head(top_n)
         
         # Generate plots if output_dir specified
-        if output_dir and MATPLOTLIB_AVAILABLE:
-            self.plot_summary(save_path=str(output_dir / 'shap_summary.png'))
-            plt.close()
-            
-            self.plot_bar(save_path=str(output_dir / 'shap_bar.png'))
-            plt.close()
-            
-            # Dependence plots for top 5 features
-            for i, row in top_features.head(5).iterrows():
-                feature = row['feature']
-                self.plot_dependence(
-                    feature, 
-                    save_path=str(output_dir / f'shap_dependence_{feature}.png')
-                )
+        if output_dir:
+            if self._plt is None:
+                self._plt = _get_matplotlib()
+            if self._plt is not None:
+                plt = self._plt
+                
+                self.plot_summary(save_path=str(output_dir / 'shap_summary.png'))
                 plt.close()
+                
+                self.plot_bar(save_path=str(output_dir / 'shap_bar.png'))
+                plt.close()
+                
+                # Dependence plots for top 5 features
+                for i, row in top_features.head(5).iterrows():
+                    feature = row['feature']
+                    self.plot_dependence(
+                        feature, 
+                        save_path=str(output_dir / f'shap_dependence_{feature}.png')
+                    )
+                    plt.close()
         
         report = {
             'n_samples_explained': len(self.shap_values),

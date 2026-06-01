@@ -33,3 +33,4 @@ models/
 
 # Node (if added later)
 node_modules/
+.gstack/

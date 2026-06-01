@@ -1,32 +1,32 @@
 {
-  "timestamp": "2026-02-15T10:18:15.840165",
+  "timestamp": "2026-06-01T00:55:59.348851",
   "n_samples": 2000,
   "n_features": 149,
   "cvd_prevalence": 0.3825,
-  "xgboost_auc": 0.5699769786457093,
-  "dp_model_auc": 0.5032415125294382,
+  "xgboost_auc": 0.5832870260114842,
+  "dp_model_auc": 0.4580323357413141,
   "federated_auc": 0.5,
-  "cv_auc_mean": 0.5612659098727211,
+  "cv_auc_mean": 0.5654785530946522,
   "hypothesis_results": {
     "h1_transaction_correlation": {
       "supported": "True",
-      "transaction_feature_contribution": "0.3832718",
+      "transaction_feature_contribution": "0.37621838",
       "n_transaction_features": 57,
       "conclusion": "SUPPORTED: Transaction patterns contribute significantly to CVD risk prediction"
     },
     "h3_privacy_preservation": {
       "supported": "False",
-      "performance_drop": 0.06673546611627112,
-      "standard_auc": 0.5699769786457093,
-      "dp_auc": 0.5032415125294382,
+      "performance_drop": 0.1252546902701701,
+      "standard_auc": 0.5832870260114842,
+      "dp_auc": 0.4580323357413141,
       "epsilon": 2.0,
-      "conclusion": "PARTIALLY SUPPORTED: Some performance trade-off for privacy (drop: 0.067)"
+      "conclusion": "PARTIALLY SUPPORTED: Some performance trade-off for privacy (drop: 0.125)"
     },
     "h4_counterfactual_interventions": {
       "supported": false,
       "n_effective_interventions": 0,
-      "top_intervention": "reduce_stress",
-      "max_risk_reduction": "0.008707434",
+      "top_intervention": "reduce_bmi",
+      "max_risk_reduction": "0.0047201873",
       "conclusion": "NOT SUPPORTED: Few effective interventions identified"
     }
   }

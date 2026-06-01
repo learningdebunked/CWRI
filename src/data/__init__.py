@@ -1,6 +1,7 @@
 """Data loading and preprocessing modules."""
 
 from .data_loader import DataLoader
+from .nhanes_loader import NHANESLoader, load_nhanes_cvd_dataset
 from .preprocessor import DataPreprocessor
 from .synthetic_generator import SyntheticDataGenerator
 from .ukbiobank_loader import UKBiobankLoader, create_ukbiobank_like_dataset
@@ -11,7 +12,9 @@ from .integrated_loader import IntegratedCVDDataLoader, create_integrated_cvd_da
 
 __all__ = [
     "DataLoader",
-    "DataPreprocessor", 
+    "NHANESLoader",
+    "load_nhanes_cvd_dataset",
+    "DataPreprocessor",
     "SyntheticDataGenerator",
     "UKBiobankLoader",
     "create_ukbiobank_like_dataset",

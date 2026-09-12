@@ -94,8 +94,13 @@ def main():
     # ---------------- D: cohort partitions ----------------
     band(ax, D_Y + D_H + 0.024, "C.  Cohort-specific partitions and outcomes")
     box(ax, 0.02, D_Y, 0.225, D_H, "Framingham",
-        "Outcome: incident hard CHD\nover 10 years\n\nTrain / tune / held-out test\n\n"
-        "PRIMARY risk estimate\n\nDiet and wearable inputs\nASSIGNED", BLUE, BLUE_E)
+        "Outcome: incident hard CHD\nover 10 years\n\n"
+        "n=4,189; 4,171 complete cases\n"
+        "train 2,668 / val 668 / test 835\n"
+        "(stratified, seed 42)\n"
+        "events 399 / 100 / 125\n\n"
+        "PRIMARY risk estimate\n"
+        "Diet and wearable inputs ASSIGNED", BLUE, BLUE_E, bs=7.1)
     box(ax, 0.27, D_Y, 0.205, D_H, "UCI Heart Disease",
         "Outcome: angiographic\nstenosis >= 50%\n\nSeparate cross-sectional\ntask, own partitions\n\n"
         "Not used for the 10-year model\n\nDiet and wearable inputs\nASSIGNED", BLUE, BLUE_E, bs=7.2)
@@ -137,8 +142,9 @@ def main():
     ax.text(0.5, F_Y + F_H - PAD, "Model inputs: observed versus assigned",
             ha="center", va="top", fontsize=9.2, fontweight="bold", color=INK)
     ax.text(0.5, F_Y + F_H - PAD - 9.2 * 1.35 * PT - 8 * PT,
-            "OBSERVED individual-level measurements in every cohort:  age, sex, body mass index, systolic and diastolic\n"
-            "blood pressure, total and HDL cholesterol, diabetes status, smoking status, and the cardiovascular outcome.\n"
+            "OBSERVED individual-level measurements in every cohort:  age, sex, body mass index, blood pressure,\n"
+            "total cholesterol, diabetes status, smoking status, and the cardiovascular outcome.  HDL cholesterol is\n"
+            "observed in NHANES only; no cohort contains LDL cholesterol, so no LDL term enters any model.\n"
             "ASSIGNED from population-level distributions in UCI and Framingham only:  dietary quality score, resting heart\n"
             "rate, daily steps, MVPA minutes, sedentary hours, and the diet-by-activity interaction term.\n"
             "NHANES 2017-2018 contains no accelerometry, so no wearable arm or diet-by-activity term exists there.",

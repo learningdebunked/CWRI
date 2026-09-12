@@ -304,7 +304,10 @@ if TORCH_AVAILABLE:
             
             # Independent layers
             self.independent_layers = nn.ModuleList([
-                GatedLinearUnit(input_dim if i == 0 else output_dim, output_dim)
+                GatedLinearUnit(
+                    input_dim if (i == 0 and shared_layers is None) else output_dim,
+                    output_dim
+                )
                 for i in range(n_independent)
             ])
         

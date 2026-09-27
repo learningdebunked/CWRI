@@ -1,7 +1,7 @@
-# Revision changelog: v1.0 → v1.2
+# Revision changelog: v1.0 → v1.3
 
-`doc/104293-1486520-1-RV-v1.2.docx` holds every change against the submitted v1.0 as Word tracked changes (author: ajitbubu).
-v1.0 is unchanged, and rejecting all changes reproduces it exactly. v1.1 (wording only) is kept for reference.
+`doc/104293-1486520-1-RV-v1.3.docx` holds every change against the submitted v1.0 as Word tracked changes (author: ajitbubu).
+v1.0 is unchanged, and rejecting all changes reproduces it exactly. v1.1 (wording only) and v1.2 (plus new analyses) are kept for reference.
 
 **Part A (v1.1):** reframing in response to the co-author's 19 comments. No number was changed.
 **Part B (v1.2):** new analyses: nested hyperparameter tuning, a class-weighted loss, logistic recalibration, and diabetes-subgroup remedies.
@@ -403,3 +403,15 @@ _Paragraph starting near:_ "The Cardiac Wellness Risk Index demonstrates that a 
 
 - **Old:** recalibration, and targeted refinement in higher-risk subgroups such as people with diabetes.
 - **New:** re-estimation of calibration in each new population, and targeted refinement for people with diabetes, in whom discrimination remains lowest.
+
+## Part C — reference renumbering (v1.3)
+
+- Deleted reference 41 (Vickers AJ, Elkin EB. Decision curve analysis), which is no longer cited now that decision curve analysis is not reported.
+- The reference list uses Word automatic numbering, so it renumbers itself to 77 entries.
+- Every in-text citation above 41 was decreased by one in 25 paragraphs, all as tracked changes. For example: [42]→[41], [43,44]→[42,43], [2,72]→[2,71], [73-78]→[72-77].
+- Checks:
+  - The body text equals v1.2 with this mapping applied, with no other differences.
+  - After accepting all changes, the list has 77 entries.
+  - Every reference 1–77 is cited, and no citation exceeds 77.
+  - The citations for SHAP (Lundberg, now [41]) and NRI/IDI (Pencina, [40]) point to the right papers.
+- Pandoc's plain-text export still shows the old numbers from 41 on. That comes from pandoc handling the deleted list item. Word numbers the list continuously.

@@ -392,3 +392,33 @@ procedure under E4 and M3, the Framingham training configuration under M2, and t
 membership-inference specifics under m5 — were resolved by recovering the Framingham cohort from a
 public source and reimplementing the missing components. In each case we have said explicitly where
 a reimplementation stands in place of code that could not be recovered.
+
+---
+
+## Additional analyses — model tuning, class imbalance, recalibration, diabetes subgroup
+
+Suggested placement: after the unprompted-corrections paragraph.
+
+> Having reported that the model was significantly miscalibrated and was trained with fixed default
+> hyperparameters, we added four analyses to address these weaknesses directly. All are in the
+> public repository (scripts/run_framingham_tuned.py, run_framingham_imbalance.py,
+> run_nhanes_recalibration.py, run_nhanes_diabetes.py).
+>
+> First, each base architecture was tuned by random search scored by inner cross-validation on
+> development data only, nested within each outer fold for the out-of-fold estimate, and logistic
+> regression was given the same search so that tuned models are compared with tuned models. Tuning
+> raised the ensemble's out-of-fold AUC from 0.703 to 0.711 (P=.09) and TabNet's from 0.640 to 0.663
+> (P=.02); the tuned FT-Transformer alone reached 0.726, matching tuned logistic regression (0.727;
+> P=.74). Second, a class-weighted loss raised the tuned ensemble to 0.718 (95% CI 0.697 to 0.739;
+> P=.02 versus unweighted), no longer significantly below logistic regression (P=.07). Third, cross-
+> fitted logistic recalibration restored calibration: in Framingham the slope became 0.99 and the
+> Hosmer-Lemeshow test was no longer significant (P=.77); in NHANES the slope moved from 0.729 to
+> 0.987 and top-decile predicted risk from 40.0% to 25.8% against 22.0% observed, although the
+> Hosmer-Lemeshow test remained significant (P=.008). Fourth, we tested two pre-specified remedies
+> for the lower discrimination among participants with diabetes, adding glycated hemoglobin and adding
+> diabetes interaction terms; neither narrowed the gap, and both together made it worse (0.614;
+> P=.03). We report this as a remaining limitation.
+>
+> We also corrected an inconsistency: the held-out estimate in Table 2 uses the 4,119 participants
+> with complete office-model variables, while the other Framingham analyses use the 4,171 with complete
+> clinical variables. Both partitions are now stated in the Methods.

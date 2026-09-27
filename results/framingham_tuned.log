@@ -1,0 +1,48 @@
+20+1 configs x 3 archs x 3 inner folds | n_jobs=6
+
+[held-out] Table 2 cohort n=4119 events=613; tuning on development data n=3295 (test n=824 untouched)
+  mlp          inner AUC 0.7244 (default 0.7101)  {'weight_decay': 0.001, 'learning_rate': 0.0003, 'hidden_dims': [64, 32], 'dropout': 0.5, 'batch_size': 64}
+  tabnet       inner AUC 0.6803 (default 0.6251)  {'weight_decay': 1e-05, 'learning_rate': 0.0003, 'dropout': 0.2, 'batch_size': 128}
+  transformer  inner AUC 0.7329 (default 0.7288)  {'weight_decay': 1e-05, 'learning_rate': 0.0003, 'dropout': 0.1, 'batch_size': 256}
+  logistic     inner AUC 0.7308 (default 0.7297)  {'C': 0.01}
+  tuned vs default ensemble (held-out): DeLong z=+1.20, P=0.230
+
+[out-of-fold] cohort n=4171 events=624; nested: tuning repeated inside each of 5 outer folds
+  fold 1: tuned ens 0.7029 | default ens 0.7032 | tuned LR 0.7332
+  fold 2: tuned ens 0.7526 | default ens 0.7367 | tuned LR 0.7692
+  fold 3: tuned ens 0.7165 | default ens 0.7083 | tuned LR 0.7189
+  fold 4: tuned ens 0.7008 | default ens 0.7018 | tuned LR 0.7019
+  fold 5: tuned ens 0.7069 | default ens 0.6670 | tuned LR 0.7093
+
+HELD-OUT (reference for DeLong: traditional risk factors)
+                        model    auc     lo     hi  delong_p_vs_ref    ece   hl_p  slope  intercept  brier
+                    mlp_tuned 0.7020 0.6519 0.7519           0.3482 0.0571 0.0000 0.6868    -0.7284 0.1240
+                  mlp_default 0.7025 0.6525 0.7526           0.5411 0.0363 0.0007 0.6261    -0.5829 0.1207
+                 tabnet_tuned 0.6736 0.6205 0.7256           0.0830 0.1361 0.0000 0.3619    -1.3411 0.1623
+               tabnet_default 0.6560 0.5991 0.7107           0.0151 0.1242 0.0000 0.2706    -1.3957 0.1625
+            transformer_tuned 0.7086 0.6589 0.7592           0.7758 0.0372 0.0150 0.7460    -0.3005 0.1180
+          transformer_default 0.7061 0.6555 0.7562           0.4573 0.0352 0.0027 0.7329    -0.3854 0.1183
+               ensemble_tuned 0.7047 0.6561 0.7539           0.6414 0.0584 0.0000 0.6780    -0.7567 0.1247
+             ensemble_default 0.6935 0.6429 0.7425           0.2063 0.0493 0.0000 0.5990    -0.7748 0.1251
+               logistic_tuned 0.7089 0.6583 0.7582           0.7673 0.0175 0.6075 0.9972     0.0232 0.1170
+             logistic_default 0.7082 0.6575 0.7588           0.5700 0.0267 0.0180 0.7910    -0.2899 0.1175
+  ensemble_tuned_recalibrated 0.7047 0.6561 0.7539           0.6414 0.0136 0.0063 1.0862     0.1860 0.1180
+ensemble_default_recalibrated 0.6935 0.6429 0.7425           0.2063 0.0116 0.5073 1.0509     0.1381 0.1188
+     traditional_risk_factors 0.7102 0.6607 0.7600              NaN 0.0321 0.0055 0.8093    -0.2624 0.1173
+
+OUT-OF-FOLD, nested (reference for DeLong: tuned logistic regression)
+                        model    auc     lo     hi  delong_p_vs_ref    ece   hl_p  slope  intercept  brier
+                    mlp_tuned 0.7180 0.6960 0.7391           0.0494 0.0354 0.0000 0.8194    -0.5051 0.1200
+                  mlp_default 0.7109 0.6887 0.7321           0.0035 0.0271 0.0000 0.7288    -0.4953 0.1196
+                 tabnet_tuned 0.6626 0.6392 0.6851           0.0000 0.0906 0.0000 0.3115    -1.2334 0.1451
+               tabnet_default 0.6402 0.6176 0.6641           0.0000 0.1267 0.0000 0.2448    -1.4080 0.1613
+            transformer_tuned 0.7257 0.7043 0.7468           0.7402 0.0135 0.0166 0.8731    -0.1141 0.1162
+          transformer_default 0.7235 0.7010 0.7447           0.3024 0.0122 0.0096 0.8493    -0.1687 0.1166
+               ensemble_tuned 0.7106 0.6891 0.7320           0.0019 0.0339 0.0000 0.7365    -0.5700 0.1209
+             ensemble_default 0.7032 0.6819 0.7250           0.0003 0.0398 0.0000 0.6911    -0.6531 0.1228
+               logistic_tuned 0.7266 0.7051 0.7475              NaN 0.0099 0.3418 1.0305     0.0514 0.1160
+             logistic_default 0.7274 0.7061 0.7483           0.3504 0.0086 0.1851 0.9817    -0.0245 0.1161
+  ensemble_tuned_recalibrated 0.7082 0.6867 0.7296           0.0006 0.0038 0.7085 0.9791    -0.0325 0.1180
+ensemble_default_recalibrated 0.7027 0.6814 0.7248           0.0002 0.0046 0.8315 0.9922    -0.0125 0.1186
+
+wrote results/framingham_tuned_{configs,heldout,oof,oof_predictions}.csv

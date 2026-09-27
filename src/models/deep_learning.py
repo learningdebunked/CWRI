@@ -85,16 +85,18 @@ if TORCH_AVAILABLE:
         Clips predictions to avoid log(0) and handles edge cases.
         """
         
-        def __init__(self, reduction: str = 'mean'):
+        def __init__(self, reduction: str = 'mean', pos_weight: float = 1.0):
             super().__init__()
             self.reduction = reduction
-        
+            self.pos_weight = pos_weight
+
         def forward(self, pred: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
             # Clip predictions to avoid log(0)
             pred = torch.clamp(pred, MIN_PROB, MAX_PROB)
-            
-            # Compute BCE: -[y*log(p) + (1-y)*log(1-p)]
-            loss = -target * safe_log_torch(pred) - (1 - target) * safe_log_torch(1 - pred)
+
+            # Compute BCE: -[w*y*log(p) + (1-y)*log(1-p)], w = positive-class weight
+            loss = (-self.pos_weight * target * safe_log_torch(pred)
+                    - (1 - target) * safe_log_torch(1 - pred))
             
             if self.reduction == 'mean':
                 return loss.mean()
@@ -639,7 +641,8 @@ class DeepLearningClassifier(BaseEstimator, ClassifierMixin):
         max_grad_norm: float = 1.0,
         use_stable_loss: bool = True,
         detect_anomaly: bool = False,
-        gradient_accumulation_steps: int = 1
+        gradient_accumulation_steps: int = 1,
+        pos_weight: float = 1.0
     ):
         """
         Initialize deep learning classifier.
@@ -661,6 +664,7 @@ class DeepLearningClassifier(BaseEstimator, ClassifierMixin):
             use_stable_loss: Use numerically stable BCE loss
             detect_anomaly: Enable PyTorch anomaly detection (slower, for debugging)
             gradient_accumulation_steps: Accumulate gradients over N steps (for larger effective batch)
+            pos_weight: Loss weight on the positive class (1.0 = unweighted)
         """
         self.architecture = architecture
         self.hidden_dims = hidden_dims
@@ -678,6 +682,7 @@ class DeepLearningClassifier(BaseEstimator, ClassifierMixin):
         self.use_stable_loss = use_stable_loss
         self.detect_anomaly = detect_anomaly
         self.gradient_accumulation_steps = gradient_accumulation_steps
+        self.pos_weight = pos_weight
         
         self.model = None
         self.scaler = StandardScaler()
@@ -795,7 +800,7 @@ class DeepLearningClassifier(BaseEstimator, ClassifierMixin):
         
         # Use numerically stable loss if configured
         if self.use_stable_loss:
-            criterion = NumericallyStableBCELoss()
+            criterion = NumericallyStableBCELoss(pos_weight=self.pos_weight)
         else:
             criterion = nn.BCELoss()
         

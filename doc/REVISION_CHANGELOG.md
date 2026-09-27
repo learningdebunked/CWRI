@@ -1,6 +1,6 @@
-# Revision changelog: v1.0 → v1.3
+# Revision changelog: v1.0 → v1.4
 
-`doc/104293-1486520-1-RV-v1.3.docx` holds every change against the submitted v1.0 as Word tracked changes (author: ajitbubu).
+`doc/104293-1486520-1-RV-v1.4.docx` (tracked) and `-v1.4-clean.docx` (for the Revised Ms upload) hold every change against the submitted v1.0 as Word tracked changes (author: ajitbubu).
 v1.0 is unchanged, and rejecting all changes reproduces it exactly. v1.1 (wording only) and v1.2 (plus new analyses) are kept for reference.
 
 **Part A (v1.1):** reframing in response to the co-author's 19 comments. No number was changed.
@@ -415,3 +415,172 @@ _Paragraph starting near:_ "The Cardiac Wellness Risk Index demonstrates that a 
   - Every reference 1–77 is cited, and no citation exceeds 77.
   - The citations for SHAP (Lundberg, now [41]) and NRI/IDI (Pencina, [40]) point to the right papers.
 - Pandoc's plain-text export still shows the old numbers from 41 on. That comes from pandoc handling the deleted list item. Word numbers the list continuously.
+
+## Part D — JMIR editorial compliance (v1.4)
+
+- The abstract went from 571 to 446 words; the limit is 450.
+- Numbered sentences became prose, and the dataset list became one paragraph.
+- Duplicate ethics and NHANES-role sections were removed.
+- Result values were moved out of the Methods text.
+- Abbreviations are now defined at first use.
+- `doc/RESPONSE_TO_REVIEWERS.txt` holds the point-by-point response, ready to paste.
+
+### V1.4 abstract methods
+_Paragraph starting near:_ "All datasets were publicly available. Because no linked dataset exists…"
+
+- **Replaced whole paragraph with:** Because no public dataset links retail or wearable data to cardiovascular outcomes, retail-derived dietary quality scores (Instacart, Dunnhumby) and wearable-derived activity metrics (PMData, CAPTURE-24, Fitbit) were assigned to clinical-cohort participants by conditional sampling from population-level distributions rather than observed. Cohorts were modelled separately because their outcomes differ: Framingham (n=4,189; incident coronary heart disease over 10 years) supports the primary estimate, UCI Heart Disease (n=918; angiographic stenosis) a separate cross-sectional task, and the National Health and Nutrition Examination Survey (NHANES) 2017-2018 (n=4,881; self-reported myocardial infarction or stroke) supporting evidence for the dietary score. A simulated cohort (n=37,500) served only for federated learning with differential privacy. An ensemble of a multi-layer perceptron with attention, TabNet, and a tabular transformer was evaluated by area under the receiver operating characteristic curve (AUC), with nested hyperparameter tuning, a class-weighted loss, and logistic recalibration; causal analyses used backdoor adjustment with E-value sensitivity analysis.
+
+### V1.4 abstract results
+_Paragraph starting near:_ "On the held-out Framingham partition the ensemble achieved an AUC of 0.696…"
+
+- **Replaced whole paragraph with:** In Framingham the ensemble reached an out-of-fold AUC of 0.700 (95% CI 0.679-0.721) against 0.727 (0.706-0.748) for logistic regression; with nested tuning and a class-weighted loss it reached 0.718 (0.697-0.739), not significantly different (P=.07). Recalibration restored calibration (Framingham slope 0.99, Hosmer-Lemeshow P=.77; NHANES slope 0.73 to 0.99). Assigned dietary and wearable variables changed AUC by 0.002 (P=.84), and the observed NHANES dietary score by 0.006 (P=.66). The dietary score correlated with self-rated diet quality (r=0.195), and event rates fell across its tertiles (8.7%, 7.5%, 6.5%). Discrimination was lower in diabetes (0.648 vs 0.764; P=.001). Federation cost 0.008 AUC on synthetic data; epsilon 1.0 left no discrimination.
+
+### V1.4 abstract conclusion
+_Paragraph starting near:_ "A pipeline integrating retail purchase and wearable data for cardiovascular risk…"
+
+- **Replaced whole paragraph with:** A pipeline integrating retail purchase and wearable data with privacy-preserving federated deep learning and causal intervention modelling ran end to end. After tuning and recalibration it reached discrimination not significantly different from logistic regression with well-calibrated risk estimates, integrated retail-derived and wearable variables without degrading discrimination or leaking outcome information, and yielded a dietary score that tracked a declining cardiovascular event rate. A pre-specified ablation protocol is in place to quantify the incremental value of individually observed retail data once a linked cohort with adjudicated endpoints exists; the principal constraints are the absence of such linkage and the purchase-consumption gap.
+
+### V1.4 numbered sentences
+_Paragraph starting near:_ "All these approaches share common limitations: (1) dependence…"
+
+- **Old:** All these approaches share common limitations: (1) dependence on infrequent clinical encounters, (2) reliance on self-reported behaviors subject to social desirability and recall bias [5,6], (3) lack of continuous risk monitoring, and (4) absence of personalized intervention recommendations based on causal inference [19,20].
+- **New:** All these approaches share common limitations: they depend on infrequent clinical encounters, rely on self-reported behaviors subject to social desirability and recall bias [5,6], lack continuous risk monitoring, and offer no personalized intervention recommendations based on causal inference [19,20].
+
+### V1.4 numbered sentences
+_Paragraph starting near:_ "Physical activity and physiological metrics were modeled using three consumer we…"
+
+- **Old:** (1) PMData
+- **New:** PMData
+
+- **Old:** (2) CAPTURE-24
+- **New:** CAPTURE-24
+
+- **Old:** (3) Kaggle Fitbit Tracker dataset
+- **New:** the Kaggle Fitbit Tracker dataset
+
+### V1.4 dataset list
+_Paragraph starting near:_ "Public datasets used:…"
+
+- **Replaced whole paragraph with:** The public datasets used were the Instacart Market Basket Analysis dataset (https://www.instacart.com/datasets/grocery-shopping-2017), Dunnhumby The Complete Journey (https://www.dunnhumby.com/source-files/), PMData (available from SimulaMet on reasonable request), CAPTURE-24 (https://ora.ox.ac.uk/objects/uuid:92650814-a209-4607-9fb5-921eab761c11), the Kaggle Fitbit Tracker dataset, the Framingham Heart Study teaching dataset (available through NHLBI BioLINCC), UCI Heart Disease (https://archive.ics.uci.edu/ml/datasets/Heart+Disease), and NHANES 2017-2018 (Centers for Disease Control and Prevention, National Center for Health Statistics).
+
+### V1.4 dataset list
+_Paragraph starting near:_ "Instacart Market Basket Analysis: https…"
+
+**Deleted the whole paragraph.**
+
+### V1.4 dataset list
+_Paragraph starting near:_ "Dunnhumby The Complete Journey: https…"
+
+**Deleted the whole paragraph.**
+
+### V1.4 dataset list
+_Paragraph starting near:_ "PMData: Available from SimulaMet on reasonable request…"
+
+**Deleted the whole paragraph.**
+
+### V1.4 dataset list
+_Paragraph starting near:_ "CAPTURE-24: https…"
+
+**Deleted the whole paragraph.**
+
+### V1.4 dataset list
+_Paragraph starting near:_ "Framingham Heart Study: Available through NHLBI BioLINCC…"
+
+**Deleted the whole paragraph.**
+
+### V1.4 dataset list
+_Paragraph starting near:_ "UCI Heart Disease: https…"
+
+**Deleted the whole paragraph.**
+
+### V1.4 duplicate ethics
+_Paragraph starting near:_ "No individual patient records were directly accessed; all datasets are publicly …"
+
+- **Old:** No individual patient records were directly accessed; all datasets are publicly available and de-identified. This study was exempt from ethics review under 45 CFR 46.104(d)(4).
+- **New:** *(removed)*
+
+### V1.4 duplicate ethics
+_Paragraph starting near:_ "Ethical Scope and Limitations…"
+
+**Deleted the whole paragraph.**
+
+### V1.4 duplicate ethics
+_Paragraph starting near:_ "Model development used real clinical data from publicly available repositories…"
+
+**Deleted the whole paragraph.**
+
+### V1.4 duplicate NHANES role
+_Paragraph starting near:_ "Role of the NHANES Cohort (2017-2018, n=4,881)…"
+
+**Deleted the whole paragraph.**
+
+### V1.4 duplicate NHANES role
+_Paragraph starting near:_ "NHANES data were held out entirely during model development. We do not present…"
+
+**Deleted the whole paragraph.**
+
+### V1.4 methods without results
+_Paragraph starting near:_ "Self-rated diet quality: NHANES participants rated their own diet…"
+
+- **Old:** The computed dietary quality score showed Pearson r=0.195 (P<10⁻³⁸, n=4,264 complete cases) with participant self-ratings (reversed so higher=better). This association is weak in magnitude and indicates only that the score captures some variation in dietary behaviour as perceived by participants.
+- **New:** The computed dietary quality score was correlated with these self-ratings (reversed so higher=better) by Pearson correlation among complete cases.
+
+### V1.4 methods without results
+_Paragraph starting near:_ "Glycated hemoglobin: A statistically significant association was observed…"
+
+- **Old:** A statistically significant association was observed between dietary quality score and HbA1c (Pearson r=0.059, P=0.0001, n=4,264 complete cases). Participants in the lowest dietary quality tertile (0-26) had mean HbA1c of 5.78% versus 5.94% in the highest tertile (42-98; Welch t-test P=0.0003). Because the positive direction of this association is counter-intuitive, it was re-estimated with adjustment for age; the adjusted result is reported in the Results section.
+- **New:** The association between dietary quality score and HbA1c was estimated by Pearson correlation among complete cases, and mean HbA1c was compared between the lowest and highest dietary quality tertiles by Welch t-test. Because the unadjusted association proved counter-intuitive in direction, it was re-estimated with adjustment for age, as described under Role of the NHANES cohort below.
+
+### V1.4 methods without results
+_Paragraph starting near:_ "CVD rate by dietary quality tertile: CVD event rate declined monotonically…"
+
+- **Old:** CVD event rate declined monotonically across dietary quality tertiles; low (0-26): 8.7%; medium (26-42): 7.5%; high (42-98): 6.5%; directionally consistent with the hypothesized protective association between dietary quality and cardiovascular risk (Figure 2).
+- **New:** CVD event rates were compared across dietary quality tertiles (cutpoints 0-26, 26-42, and 42-98) with a test for trend (Figure 2).
+
+### V1.4 methods without results
+_Paragraph starting near:_ "HbA1c: The dietary quality score showed a statistically significant positive ass…"
+
+- **Old:** (Pearson r = 0.059, P = 0.0001, n=4,264 complete cases).
+- **New:** (Pearson r = 0.059, P = 0.0001, n=4,264 complete cases); participants in the lowest dietary quality tertile (0-26) had mean HbA1c of 5.78% versus 5.94% in the highest tertile (42-98; Welch t-test P=0.0003).
+
+### V1.4 abbreviations
+_Paragraph starting near:_ "that federation costs 0.008 AUC relative to centralized training…"
+
+- **Old:** that federation costs 0.008 AUC relative to centralized training
+- **New:** that federation costs 0.008 in area under the receiver operating characteristic curve (AUC) relative to centralized training
+
+### V1.4 abbreviations
+_Paragraph starting near:_ "to assess supporting evidence for the dietary proxy against NHANES 2017-2018…"
+
+- **Old:** against NHANES 2017-2018 self-rated diet quality
+- **New:** against National Health and Nutrition Examination Survey (NHANES) 2017-2018 self-rated diet quality
+
+### V1.4 abbreviations
+_Paragraph starting near:_ "Differential privacy was applied by DP-SGD during local training…"
+
+- **Old:** Differential privacy was applied by DP-SGD during local training
+- **New:** Differential privacy was applied by differentially private stochastic gradient descent (DP-SGD) during local training
+
+### V1.4 abbreviations
+_Paragraph starting near:_ "All federated runs used δ=10⁻⁵, 10 clients, Dirichlet α=0.5 (non-IID)…"
+
+- **Old:** (non-IID)
+- **New:** (non-IID, that is, not independent and identically distributed)
+
+### V1.4 abbreviations
+_Paragraph starting near:_ "Counterfactual predictions employed do-calculus [19] to simulate interventions…"
+
+- **Old:** do(diet=improved), do(PA=increased), and joint interventions.
+- **New:** do(diet=improved), do(PA=increased), and joint interventions, where PA denotes physical activity.
+
+### V1.4 abbreviations
+_Paragraph starting near:_ "Comparators are logistic models fitted on the training partition only…"
+
+- **Old:** require HDL cholesterol, which this cohort lacks;
+- **New:** require high-density lipoprotein (HDL) cholesterol, which this cohort lacks;
+
+### V1.4 methods without results
+_Paragraph starting near:_ "Ideal assessment would use paired retail transaction records…"
+
+- **Old:** The correlations observed (r=0.195 for self-rated diet quality; r=0.059 for HbA1c) provide external supporting evidence consistent with face validity and metabolic plausibility; they do not constitute biomarker-grade validation, and the term validation is not applied to them elsewhere in this manuscript.
+- **New:** These analyses therefore provide external supporting evidence only; they do not constitute biomarker-grade validation, and the term validation is not applied to them elsewhere in this manuscript.

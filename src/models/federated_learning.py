@@ -54,7 +54,8 @@ class FederatedLearning:
         self,
         X: np.ndarray,
         y: np.ndarray,
-        partition_type: str = 'iid'
+        partition_type: str = 'iid',
+        alpha: float = 0.5
     ) -> List[Tuple[np.ndarray, np.ndarray]]:
         """
         Partition data among clients.
@@ -62,7 +63,11 @@ class FederatedLearning:
         Args:
             X: Feature array
             y: Target array
-            partition_type: 'iid' for uniform, 'non_iid' for heterogeneous
+            partition_type: 'iid' for uniform, 'non_iid' for shard-based
+                heterogeneity, or 'dirichlet' for label-skew drawn from a
+                Dirichlet distribution
+            alpha: Dirichlet concentration parameter; lower values give more
+                label skew. Only used when partition_type='dirichlet'.
         
         Returns:
             List of (X, y) tuples for each client
@@ -94,6 +99,20 @@ class FederatedLearning:
                 for i in range(self.n_clients)
             ]
         
+        elif partition_type == 'dirichlet':
+            # Label-skew partition (Hsu et al., arXiv:1909.06335): for each
+            # class, draw the proportion allocated to each client from a
+            # Dirichlet with concentration `alpha`.
+            splits = [[] for _ in range(self.n_clients)]
+            for cls in np.unique(y):
+                cls_idx = indices[y == cls]
+                np.random.shuffle(cls_idx)
+                proportions = np.random.dirichlet(np.repeat(alpha, self.n_clients))
+                cuts = (np.cumsum(proportions) * len(cls_idx)).astype(int)[:-1]
+                for c, part in enumerate(np.split(cls_idx, cuts)):
+                    splits[c].extend(part.tolist())
+            splits = [np.array(sorted(s_), dtype=int) for s_ in splits]
+
         else:
             raise ValueError(f"Unknown partition type: {partition_type}")
         

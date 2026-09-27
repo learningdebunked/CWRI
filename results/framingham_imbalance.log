@@ -1,0 +1,15 @@
+cohort n=4171 events=624
+  fold 1: pos_weight=5.69 | unweighted 0.7029 | weighted 0.7121 | oversampled 0.7140
+  fold 2: pos_weight=5.67 | unweighted 0.7526 | weighted 0.7518 | oversampled 0.7464
+  fold 3: pos_weight=5.69 | unweighted 0.7165 | weighted 0.7185 | oversampled 0.7219
+  fold 4: pos_weight=5.69 | unweighted 0.7008 | weighted 0.7130 | oversampled 0.7181
+  fold 5: pos_weight=5.69 | unweighted 0.7069 | weighted 0.7030 | oversampled 0.6760
+
+        arm probabilities    auc  delong_p_vs_unweighted  delong_p_vs_tuned_logistic  sens_at_0_5  spec_at_0_5  sens_prevalence_matched  spec_prevalence_matched    ece  slope  intercept  brier
+ unweighted           raw 0.7106                     NaN                      0.0019       0.1122       0.9718                   0.3157                   0.8796 0.0339 0.7365    -0.5700 0.1209
+ unweighted  recalibrated 0.7082                     NaN                         NaN       0.0064       0.9986                   0.3141                   0.8793 0.0038 0.9791    -0.0325 0.1180
+   weighted           raw 0.7184                  0.0225                      0.0674       0.6923       0.6431                   0.3269                   0.8816 0.2945 0.8321    -1.7369 0.2169
+   weighted  recalibrated 0.7179                     NaN                         NaN       0.0288       0.9949                   0.3317                   0.8824 0.0070 0.9928    -0.0112 0.1172
+oversampled           raw 0.7138                  0.4632                      0.0352       0.6234       0.6842                   0.3397                   0.8838 0.2755 0.8093    -1.6513 0.2058
+oversampled  recalibrated 0.7128                     NaN                         NaN       0.0144       0.9946                   0.3397                   0.8838 0.0098 0.9915    -0.0128 0.1180
+wrote results/framingham_imbalance.csv, results/framingham_imbalance_oof_predictions.csv

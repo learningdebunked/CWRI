@@ -584,3 +584,46 @@ _Paragraph starting near:_ "Ideal assessment would use paired retail transaction
 
 - **Old:** The correlations observed (r=0.195 for self-rated diet quality; r=0.059 for HbA1c) provide external supporting evidence consistent with face validity and metabolic plausibility; they do not constitute biomarker-grade validation, and the term validation is not applied to them elsewhere in this manuscript.
 - **New:** These analyses therefore provide external supporting evidence only; they do not constitute biomarker-grade validation, and the term validation is not applied to them elsewhere in this manuscript.
+
+## Part E — second editorial round (v1.5)
+
+`doc/104293-1486520-1-RV-v1.5.docx` holds this round's changes as tracked changes against **v1.4-clean** (the
+version the editor reviewed), not against v1.0. Rejecting all changes reproduces v1.4-clean exactly (verified
+by text comparison). `-v1.5-clean.docx` has every change accepted, for the Revised Ms upload. Both files were
+built by `doc/revision_tools/redline.py` from the edit list in `doc/revision_tools/spec_v15.py`, which records
+every v1.5 edit (70 insertions, 309 deletions).
+
+**Editor comment 1 (length ≤10,000 words including tables).** The total is 7,478 words (pandoc plain-text
+count of the whole manuscript, including the title, abstract, tables, captions, references and abbreviation
+list; v1.4 was 17,418). Main cuts: the Related Work section (its citations moved to the Introduction); the
+Contributions, Clinical and Public Health Implications and Important Clarification sections; the duplicated
+fairness, privacy and equity subsections in the Methods; the architecture subheadings; and the restatement of
+results in the Methods. The 12 labelled limitations are merged into two paragraphs and the 7 future directions
+into one. All 77 references remain cited and none were added, so the numbering is unchanged. The abstract is
+422 words.
+
+**Editor comment 2 (reframing).**
+- New title: "A Simulated Pipeline for Integrating Grocery Purchase and Wearable Data Into Cardiovascular Risk
+  Modelling: Unvalidated Methodological Simulation Study".
+- The abstract, Introduction, Methods, Discussion and Conclusions call the work an unvalidated methodological
+  pipeline simulation and say it does not develop or validate a prediction index. The term "CWRI" is kept only
+  as the name of the software pipeline.
+- ΔAUC=0.002 (P=.84) is now presented as the result expected for variables generated from the clinical
+  covariates. It shows only that the assignment step leaks no outcome information, and is no evidence for or
+  against grocery or wearable data.
+- The NHANES score is consistently described as a recall-based analogue. It is not grocery data, and it
+  provides no "supporting evidence" for the grocery score.
+- Removed: the "first systematic evaluation" claims, the hypothetical patient-communication example, and the
+  "integrated without degrading discrimination" framing.
+
+**Corrections found during the rewrite (no new numbers).**
+- The architecture section said the ensemble used "weighted averaging with weights optimized on the validation
+  set", which contradicted the training section ("unweighted averaging"). It now says unweighted.
+- The self-rated diet correlation n is 4,432 (as in Figure 2 and the five category counts). The text had said
+  4,264, which is the HbA1c n.
+- Refs 42–43 (Khera, Inouye) are genomic risk papers but were cited as "wearable devices". The text now says
+  polygenic and genomic data.
+- The Framingham event rate was 15.1% in Table 1 and 15.2% in the Outcome Definitions. It now reads 15.1%
+  throughout.
+- The NHANES sample flow was given two ways (9,254 screened vs 8,366 records in the package file). It now reads
+  8,366 → 4,883 (aged 20-79 years) → 4,881 (valid outcome) throughout.

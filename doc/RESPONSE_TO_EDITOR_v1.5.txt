@@ -1,0 +1,28 @@
+Dear Editor,
+
+Thank you for the further editorial review of manuscript #104293. We have addressed each comment as follows. A clean revised manuscript is uploaded under "Revised Ms", and a version showing every change made in this round as tracked changes (against the previously revised version) is uploaded as a supplementary file.
+
+Comment 1. Please reduce the total manuscript word count, inclusive of tables, to a maximum of 10,000 words.
+
+Response: The manuscript now contains approximately 7,500 words in total, counting the title, abstract, main text, all five tables, figure legends, references, and the abbreviation list (previously approximately 17,400). We removed the Related Work section, moving its essential citations into a shorter Introduction. We also removed the Contributions, Clinical and Public Health Implications, and Important Clarification sections, and subsections of the Methods that duplicated material elsewhere (algorithmic fairness, privacy protection, equity, and cohort harmonization). Methodological descriptions were condensed without removing any analysis, the limitations and future directions were consolidated, and results are no longer restated in the Methods. All tables, figures, and references are retained, and every reference remains cited.
+
+Comment 2. Revise the title and framing throughout the manuscript to explicitly designate the work as an unvalidated methodological pipeline simulation rather than a validated prediction index based on observed consumer behaviors.
+
+Response: We agree. The title is now "A Simulated Pipeline for Integrating Grocery Purchase and Wearable Data Into Cardiovascular Risk Modelling: Unvalidated Methodological Simulation Study." The abstract, Introduction, Methods, Discussion, and Conclusions now state explicitly that grocery purchase and wearable variables were not observed in any clinical cohort but were assigned from external distributions, and that the study neither develops nor validates a prediction index or estimates the predictive value of observed consumer behaviour. "CWRI" is retained only as the name of the software pipeline. The null increment from the assigned variables (delta AUC=0.002, P=.84) is now reported as the expected consequence of generating those variables from the clinical covariates: it shows only that the assignment step leaks no outcome information, and it provides no evidence for or against the value of grocery or wearable data. The NHANES dietary score is described throughout as a recall-based analogue rather than grocery data. We have removed all claims of a first systematic evaluation, the hypothetical patient-communication example, and statements implying that the consumer-data modalities were successfully integrated or validated.
+
+Comment 3. Please upload a revised version with tracked changes as a supplementary file, in addition to a clean version under "Revised Ms".
+
+Response: Done. The supplementary file shows all changes made in this round as Word tracked changes, and the clean version has all changes accepted.
+
+In the course of condensing the manuscript we also corrected minor internal inconsistencies, none of which changes any result. The ensemble is now described consistently as an unweighted average. The sample size for the self-rated diet correlation is given as 4,432, matching Figure 2. The Framingham event rate is given consistently as 15.1%. The NHANES sample flow is stated once. Two genomic-risk references that had been cited as wearable-device studies are now described correctly.
+
+REVIEWER DS
+
+We thank the reviewer for the positive assessment of the revision.
+
+Comment. I would not emphasize the association between dietary quality and HbA1c in the Discussion or Limitations sections, since the association was no longer evident after adjustment for age.
+
+Response: We agree. The Discussion and Limitations no longer mention the HbA1c association. The previous version cited it three times as supporting evidence: twice in the Discussion and once in the Limitations. In the revised manuscript it is reported only in the Results, together with its attenuation after adjustment for age (partial r=0.021, P=.18), and in the legend to Figure 2. The Results state explicitly that the unadjusted positive association is explained by confounding by age and should not be read as evidence of a relationship between diet and glycemia.
+
+Sincerely,
+The authors
